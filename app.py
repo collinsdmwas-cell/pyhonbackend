@@ -165,6 +165,7 @@ def mpesa_payment():
         # Encode to Base64
         encoded = base64.b64encode(data.encode())
         password = encoded.decode()
+        
 
         # BODY OR PAYLOAD
         payload = {
