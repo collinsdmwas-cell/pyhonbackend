@@ -8,6 +8,9 @@ import os
 # initialize your app
 app=Flask(__name__)
 
+from flask_cors import CORS
+CORS(app)
+
 # CONFIGURE YOUR PROJECT  TO SAVE YOUR IMAGE TO YOUR FOLDER
 app.config["UPLOAD_FOLDER"]='static/images'
 
@@ -22,7 +25,7 @@ def signup():
     phone=request.form["phone"]
 
     # connecting to our database
-    connection=pymysql.connect(user="root",host="localhost",password="",database="simbasokogarden")
+    connection=pymysql.connect(user="collins",host="mysql-collins.alwaysdata.net",password="modcom1234",database="collins_sokogarden")
     
     # execuitng sql queries
     cursor=connection.cursor()
@@ -43,7 +46,7 @@ def signin():
     email=request.form["email"]
     password=request.form["password"]
 
-    connection=pymysql.connect(user="root",host="localhost",password="",database="simbasokogarden")
+    connection=pymysql.connect(user="collins",host="mysql-collins.alwaysdata.net",password="modcom1234",database="collins_sokogarden")
 
     cursor=connection.cursor(pymysql.cursors.DictCursor)
 
@@ -84,7 +87,7 @@ def addproducts():
     product_photo.save(photopath)
 
 
-    connection=pymysql.connect(user="root",host="localhost",password="",database="simbasokogarden")
+    connection=pymysql.connect(user="collins",host="mysql-collins.alwaysdata.net",password="modcom1234",database="collins_sokogarden")
 
     cursor=connection.cursor()
 
@@ -104,7 +107,7 @@ def addproducts():
 @app.route("/api/getproductdetails")
 def getproductdetails():
 
-    connection=pymysql.connect(user="root",host="localhost",password="", database="simbasokogarden")
+    connection=pymysql.connect(user="collins",host="mysql-collins.alwaysdata.net",password="modcom1234", database="collins_sokogarden")
 
     cursor=connection.cursor(pymysql.cursors.DictCursor)
 
@@ -234,9 +237,5 @@ def mpesa_payment():
 
 
 
-
-
-
-
-app.run(debug=True)
+# app.run(debug=True)
 
